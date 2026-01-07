@@ -1,0 +1,55 @@
+<div class="container mt-4">
+  <div class="card shadow">
+    <div class="card-header bg-success text-white">
+      <h3 class="mb-0">➕ Registrar Nueva Mascota</h3>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="mascotaForm" (ngSubmit)="enviarDatos()">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Nombre</label>
+            <input
+              type="text"
+              formControlName="nombre"
+              class="form-control"
+              [ngClass]="{
+                'is-invalid':
+                  mascotaForm.get('nombre')?.invalid && mascotaForm.get('nombre')?.touched
+              }"
+            />
+            <div class="invalid-feedback">El nombre es obligatorio.</div>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Especie</label>
+            <select formControlName="especie" class="form-select">
+              <option value="">Seleccione...</option>
+              <option value="Perro">Perro</option>
+              <option value="Gato">Gato</option>
+              <option value="Ave">Ave</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Raza</label>
+            <input type="text" formControlName="raza" class="form-control" />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Edad</label>
+            <input type="number" formControlName="edad" class="form-control" />
+          </div>
+        </div>
+
+        <div class="d-grid gap-2">
+          <button type="submit" [disabled]="mascotaForm.invalid" class="btn btn-success">
+            <i class="bi bi-save"></i> Guardar Mascota
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

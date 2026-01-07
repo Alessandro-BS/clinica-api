@@ -11,7 +11,13 @@ export class MascotaService {
 
   constructor(private http: HttpClient) {}
 
+  // Método para obtener todas las mascotas
   getMascotas(): Observable<Mascota[]> {
     return this.http.get<Mascota[]>(this.apiUrl);
+  }
+
+  // Método para crear una nueva mascota
+  crearMascota(mascota: Mascota): Observable<Mascota> {
+    return this.http.post<Mascota>(this.apiUrl, mascota);
   }
 }
