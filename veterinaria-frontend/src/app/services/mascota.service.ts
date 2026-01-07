@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Mascota } from '../models/mascota.model';
+import { Mascota } from '../models/mascota';
 
 @Injectable({
   providedIn: 'root',
