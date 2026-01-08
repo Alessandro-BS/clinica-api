@@ -30,4 +30,16 @@ export class MascotaList implements OnInit {
       error: (e) => console.error("Error al traer datos", e)
     });
   }
+
+  // Método para eliminar una mascota
+  eliminar(id: number) {
+    if (confirm('¿Estás seguro de eliminar esta mascota?')) {
+      this.mascotaService.eliminarMascota(id).subscribe({
+        next: () => {
+          this.mascotas.set(this.mascotas().filter(m => m.id !== id));
+        },
+        error: (e) => console.error(e)
+      });
+    }
+  }
 }

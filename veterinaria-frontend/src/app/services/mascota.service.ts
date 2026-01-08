@@ -20,4 +20,9 @@ export class MascotaService {
   crearMascota(mascota: Mascota): Observable<Mascota> {
     return this.http.post<Mascota>(this.apiUrl, mascota);
   }
+
+  // Método para eliminar una mascota
+  eliminarMascota(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
 }

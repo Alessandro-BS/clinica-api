@@ -12,6 +12,7 @@
             <th>Especie</th>
             <th>Raza</th>
             <th>Edad</th>
+            <th>Acciones</th>
           </tr>
         </thead>
         <tbody>
@@ -21,6 +22,11 @@
             <td>{{ mascota.especie }}</td>
             <td>{{ mascota.raza }}</td>
             <td>{{ mascota.edad }} años</td>
+            <td>
+              <button (click)="eliminar(mascota.id!)" class="btn btn-danger btn-sm">
+                <i class="bi bi-trash"></i>Eliminar
+              </button>
+            </td>
           </tr>
         </tbody>
       </table>

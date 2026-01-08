@@ -23,4 +23,9 @@ public class MascotaService {
     public Mascota guardar(Mascota mascota) {
         return mascotaRepository.save(mascota); // save() = INSERT INTO mascota y/o UPDATE mascota
     }
+
+    // Metodo para eliminar una mascota
+    public void eliminar(Long id) {
+        mascotaRepository.deleteById(id); // deleteById() = DELETE FROM mascota WHERE id = ?
+    }
 }
